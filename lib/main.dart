@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'screens/categories_screen.dart';
+import 'theme/app_theme.dart';
+
 void main() => runApp(const RecipeApp());
 
 class RecipeApp extends StatelessWidget {
@@ -7,10 +10,12 @@ class RecipeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       title: 'Recipes',
       debugShowCheckedModeBanner: false,
-      home: Scaffold(body: Center(child: Text('Recipes'))),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      home: const CategoriesScreen(),
     );
   }
 }
