@@ -5,6 +5,7 @@ import '../services/meal_api_service.dart';
 import '../widgets/category_card.dart';
 import '../widgets/message_view.dart';
 import '../widgets/search_field.dart';
+import 'meals_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -26,6 +27,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
 
   void _reload() {
     setState(() => _categories = _api.fetchCategories());
+  }
+
+  void _openCategory(MealCategory category) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => MealsScreen(category: category)),
+    );
   }
 
   @override
@@ -70,9 +77,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   itemCount: categories.length,
                   separatorBuilder: (_, _) => const SizedBox(height: 10),
                   itemBuilder: (context, index) {
+                    final category = categories[index];
                     return CategoryCard(
-                      category: categories[index],
-                      onTap: () {},
+                      category: category,
+                      onTap: () => _openCategory(category),
                     );
                   },
                 );
