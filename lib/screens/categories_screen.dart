@@ -6,6 +6,7 @@ import '../widgets/category_card.dart';
 import '../widgets/message_view.dart';
 import '../widgets/search_field.dart';
 import 'meals_screen.dart';
+import 'recipe_screen.dart';
 
 class CategoriesScreen extends StatefulWidget {
   const CategoriesScreen({super.key});
@@ -35,10 +36,26 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     );
   }
 
+  void _openRandomRecipe() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const RecipeScreen.random()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Recipes')),
+      appBar: AppBar(
+        title: const Text('Recipes'),
+        actions: [
+          IconButton(
+            tooltip: 'Random recipe',
+            icon: const Icon(Icons.shuffle),
+            onPressed: _openRandomRecipe,
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
       body: Column(
         children: [
           Padding(

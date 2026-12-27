@@ -8,6 +8,7 @@ import '../services/meal_api_service.dart';
 import '../widgets/meal_card.dart';
 import '../widgets/message_view.dart';
 import '../widgets/search_field.dart';
+import 'recipe_screen.dart';
 
 class MealsScreen extends StatefulWidget {
   const MealsScreen({super.key, required this.category});
@@ -57,6 +58,12 @@ class _MealsScreenState extends State<MealsScreen> {
     });
   }
 
+  void _openRecipe(Meal meal) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => RecipeScreen(mealId: meal.id)),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -100,7 +107,8 @@ class _MealsScreenState extends State<MealsScreen> {
                   ),
                   itemCount: meals.length,
                   itemBuilder: (context, index) {
-                    return MealCard(meal: meals[index], onTap: () {});
+                    final meal = meals[index];
+                    return MealCard(meal: meal, onTap: () => _openRecipe(meal));
                   },
                 );
               },
